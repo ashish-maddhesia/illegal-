@@ -1,18 +1,24 @@
 package utils
 
 import (
+    "fmt"
+    "log"
+
     "gorm.io/driver/postgres"
     "gorm.io/gorm"
-    "log"
 )
 
 var DB *gorm.DB
 
-func InitDB() {
-    dsn := "host=localhost user=postgres password=postgres dbname=smartcity port=5432 sslmode=disable"
-    db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
+func ConnectDB() {
+    // Render PostgreSQL connection string
+    dsn := "postgres://ashish121_user:e2eQ82Oz3YyKHLQgO3J8bYUSwg7PeljD@dpg-d2ibhg6r433s738hdqmg-a.oregon-postgres.render.com:5432/ashish121?sslmode=require"
+
+    var err error
+    DB, err = gorm.Open(postgres.Open(dsn), &gorm.Config{})
     if err != nil {
-        log.Fatal("Failed to connect to database: ", err)
+        log.Fatalf("Failed to connect to database: %v", err)
     }
-    DB = db
+
+    fmt.Println("✅ Connected to PostgreSQL on Render")
 }
